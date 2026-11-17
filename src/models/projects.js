@@ -8,7 +8,9 @@ const getAllProjects = async () => {
         FROM public.service_project AS project
         JOIN public.organization AS organization
             ON project.organization_id = organization.organization_id
-        ORDER BY project.project_id;
+        WHERE project.date >= CURRENT_DATE
+        ORDER BY project.date, project.project_id
+        LIMIT 5;
     `;
 
     const result = await db.query(query);
@@ -39,4 +41,29 @@ const getProjectsByOrganizationId = async (organizationId) => {
 };
 
 // Export the model functions
-export { getAllProjects, getProjectsByOrganizationId };
+const getProjectDetails = async (projectId) => {
+    const query = `
+        SELECT project.*, organization.name AS organization_name
+        FROM public.service_project AS project
+        JOIN public.organization AS organization
+            ON project.organization_id = organization.organization_id
+        WHERE project.project_id = $1;
+    `;
+    const result = await db.query(query, [projectId]);
+    return result.rows[0] || null;
+};
+
+const getProjectsByCategoryId = async (categoryId) => {
+    const query = `
+        SELECT project.*
+        FROM public.service_project AS project
+        JOIN public.project_category AS membership
+            ON project.project_id = membership.project_id
+        WHERE membership.category_id = $1
+        ORDER BY project.date, project.project_id;
+    `;
+    const result = await db.query(query, [categoryId]);
+    return result.rows;
+};
+
+export { getAllProjects, getProjectsByOrganizationId, getProjectDetails, getProjectsByCategoryId };

@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<main>
+  <h1><%= projectDetails.title %></h1>
+  <p><%= projectDetails.description %></p>
+  <dl class="project-details">
+    <dt>Partner Organization</dt>
+    <dd><a href="/organization/<%= projectDetails.organization_id %>"><%= projectDetails.organization_name %></a></dd>
+    <dt>Date</dt>
+    <dd><%= projectDetails.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></dd>
+    <dt>Location</dt>
+    <dd><%= projectDetails.location %></dd>
+  </dl>
+  <h2>Categories</h2>
+  <% if (categories.length === 0) { %>
+    <p>No categories have been assigned to this project.</p>
+  <% } else { %>
+    <ul class="category-tags" aria-label="Project categories">
+      <% categories.forEach(category => { %>
+        <li><a href="/category/<%= category.category_id %>"><%= category.name %></a></li>
+      <% }); %>
+    </ul>
+  <% } %>
+  <p class="back-link"><a href="/projects">Browse upcoming projects</a></p>
+</main>
+<%- include('partials/footer') %>

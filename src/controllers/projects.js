@@ -1,5 +1,6 @@
 // Import any needed model functions
-import { getAllProjects } from '../models/projects.js';
+import { getAllProjects, getProjectDetails } from '../models/projects.js';
+import { getCategoriesByProjectId } from '../models/categories.js';
 
 // Define any controller functions
 const showProjectsPage = async (req, res) => {
@@ -10,4 +11,16 @@ const showProjectsPage = async (req, res) => {
 };  
 
 // Export any controller functions
-export { showProjectsPage };
+const showProjectDetailsPage = async (req, res, next) => {
+    const projectId = req.params.id;
+    const projectDetails = await getProjectDetails(projectId);
+    if (!projectDetails) {
+        const error = new Error('Project Not Found');
+        error.status = 404;
+        return next(error);
+    }
+    const categories = await getCategoriesByProjectId(projectId);
+    res.render('project', { title: projectDetails.title, projectDetails, categories });
+};
+
+export { showProjectsPage, showProjectDetailsPage };

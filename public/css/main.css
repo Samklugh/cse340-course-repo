@@ -1,4 +1,4 @@
-/* Shared colors and spacing keep all four pages consistent. */
+/* Shared colors and spacing keep the pages consistent. */
 :root {
   color-scheme: light;
   --navy: #103747;
@@ -112,6 +112,23 @@ footer {
   font-size: .9rem;
 }
 footer p { max-width: none; margin: 0; }
+
+main a { color: #18583f; text-underline-offset: .18em; }
+main a:hover { color: var(--navy); }
+main h3 { margin: 0 0 .75rem; line-height: 1.4; }
+.project-details dt { font-weight: 700; color: var(--navy); }
+.project-details dd { margin: 0 0 1rem; overflow-wrap: anywhere; }
+main ul.category-tags { display: flex; flex-wrap: wrap; gap: .75rem; }
+main .category-tags li { padding: 0; border: 0; background: transparent; }
+.category-tags a {
+  display: inline-block;
+  padding: .5rem 1rem;
+  border: 1px solid #23634d;
+  border-radius: 2rem;
+  background: #edf5ee;
+  font-weight: 600;
+}
+.back-link { margin-top: 2rem; }
 
 @media (max-width: 540px) {
   nav ul { display: grid; grid-template-columns: repeat(2, 1fr); }

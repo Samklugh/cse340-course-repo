@@ -6,8 +6,12 @@
     <img src="/images/<%= organizationDetails.logo_filename %>" alt="<%= organizationDetails.name %> logo">
 
     <p>Description: <%= organizationDetails.description %></p>
+    <p>Contact: <a href="mailto:<%= organizationDetails.contact_email %>"><%= organizationDetails.contact_email %></a></p>
 
     <h3>Service Projects</h3>
+    <% if (projects.length === 0) { %>
+        <p>No service projects are currently listed for this organization.</p>
+    <% } %>
     <ul>
         <% projects.forEach(project => { %>
             <li><a href="/project/<%= project.project_id %>"><%= project.title %></a></li>

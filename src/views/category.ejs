@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<main>
+  <h1><%= categoryDetails.name %></h1>
+  <p><a href="/categories">Browse all categories</a></p>
+  <h2>Service Projects</h2>
+  <% if (projects.length === 0) { %>
+    <p>No service projects are currently listed in this category.</p>
+  <% } else { %>
+    <ul>
+      <% projects.forEach(project => { %>
+        <li>
+          <h3><a href="/project/<%= project.project_id %>"><%= project.title %></a></h3>
+          <p><%= project.description %></p>
+          <p><%= project.location %> · <%= project.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+        </li>
+      <% }); %>
+    </ul>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

@@ -2,9 +2,15 @@
 <main>
   <h1><%= title %></h1>
   <h2>Upcoming Service Projects</h2>
+  <% if (projects.length === 0) { %>
+    <p>No upcoming service projects are scheduled. Please check back soon.</p>
+  <% } %>
   <ul>
     <% projects.forEach(project => { %>
-      <li><%= project.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %>: <%= project.title %> (<em><%= project.organization_name %></em>)</li>
+      <li><%= project.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %>:
+        <a href="/project/<%= project.project_id %>"><%= project.title %></a>
+        (<a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a>)
+      </li>
     <% }); %>
   </ul>
 </main>
