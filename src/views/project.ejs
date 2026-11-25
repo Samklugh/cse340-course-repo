@@ -11,6 +11,7 @@
     <dd><%= projectDetails.location %></dd>
   </dl>
   <h2>Categories</h2>
+  <p><a href="/assign-categories/<%= projectDetails.project_id %>">Edit Categories</a></p>
   <% if (categories.length === 0) { %>
     <p>No categories have been assigned to this project.</p>
   <% } else { %>

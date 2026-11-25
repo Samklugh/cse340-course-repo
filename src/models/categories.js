@@ -35,4 +35,38 @@ const getCategoriesByProjectId = async (projectId) => {
     return result.rows;
 };
 
-export { getAllCategories, getCategoryDetails, getCategoriesByProjectId };
+const assignCategoryToProject = async (projectId, categoryId, client = db) => {
+    await client.query(`
+        INSERT INTO public.project_category (project_id, category_id)
+        VALUES ($1, $2);
+    `, [projectId, categoryId]);
+};
+
+const updateCategoryAssignments = async (projectId, categoryIds) => {
+    const client = await db.connect();
+    try {
+        await client.query('BEGIN');
+        // Serialize changes to the same project and verify that it exists.
+        const project = await client.query(
+            'SELECT project_id FROM public.service_project WHERE project_id = $1 FOR UPDATE',
+            [projectId]
+        );
+        if (project.rows.length === 0) {
+            const error = new Error('Project Not Found');
+            error.status = 404;
+            throw error;
+        }
+        await client.query('DELETE FROM public.project_category WHERE project_id = $1', [projectId]);
+        for (const categoryId of new Set(categoryIds)) {
+            await assignCategoryToProject(projectId, categoryId, client);
+        }
+        await client.query('COMMIT');
+    } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+    } finally {
+        client.release();
+    }
+};
+
+export { getAllCategories, getCategoryDetails, getCategoriesByProjectId, updateCategoryAssignments };
