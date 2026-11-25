@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<main>
+    <h1><%= title %></h1>
+    <form action="/new-category" method="POST">
+        <div class="form-group">
+            <label for="name">Category Name</label>
+            <input type="text" id="name" name="name" maxlength="100" required />
+        </div>
+        <button type="submit">Create Category</button>
+    </form>
+    <p class="back-link"><a href="/categories">Back to categories</a></p>
+</main>
+<%- include('partials/footer') %>

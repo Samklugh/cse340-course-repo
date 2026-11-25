@@ -69,4 +69,19 @@ const updateCategoryAssignments = async (projectId, categoryIds) => {
     }
 };
 
-export { getAllCategories, getCategoryDetails, getCategoriesByProjectId, updateCategoryAssignments };
+const createCategory = async (name) => {
+    const result = await db.query('INSERT INTO public.category (name) VALUES ($1) RETURNING category_id', [name]);
+    return result.rows[0].category_id;
+};
+
+const updateCategory = async (id, name) => {
+    const result = await db.query('UPDATE public.category SET name = $1 WHERE category_id = $2 RETURNING category_id', [name, id]);
+    if (!result.rows.length) {
+        const error = new Error('Category Not Found');
+        error.status = 404;
+        throw error;
+    }
+    return result.rows[0].category_id;
+};
+
+export { getAllCategories, getCategoryDetails, getCategoriesByProjectId, updateCategoryAssignments, createCategory, updateCategory };

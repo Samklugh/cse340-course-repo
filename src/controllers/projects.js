@@ -1,6 +1,6 @@
 // Import any needed model functions
-import { getAllProjects, getProjectDetails, createProject } from '../models/projects.js';
-import { getAllOrganizations } from '../models/organizations.js';
+import { getAllProjects, getProjectDetails, createProject, updateProject } from '../models/projects.js';
+import { getAllOrganizations, getOrganizationDetails } from '../models/organizations.js';
 import { body, validationResult } from 'express-validator';
 import { getCategoriesByProjectId } from '../models/categories.js';
 
@@ -8,7 +8,7 @@ const projectValidation = [
     body('title')
         .trim()
         .notEmpty().withMessage('Title is required')
-        .isLength({ min: 3, max: 200 }).withMessage('Title must be between 3 and 200 characters'),
+        .isLength({ min: 3, max: 150 }).withMessage('Title must be between 3 and 150 characters'),
     body('description')
         .trim()
         .notEmpty().withMessage('Description is required')
@@ -23,6 +23,10 @@ const projectValidation = [
     body('organizationId')
         .notEmpty().withMessage('Organization is required')
         .isInt({ min: 1, max: 2147483647 }).withMessage('Organization must be a valid integer')
+        .bail()
+        .custom(async id => {
+            if (!await getOrganizationDetails(id)) throw new Error('Please select an existing organization');
+        })
 ];
 
 // Define any controller functions
@@ -73,4 +77,31 @@ const processNewProjectForm = async (req, res) => {
     }
 };
 
-export { showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, projectValidation };
+const showEditProjectForm = async (req, res, next) => {
+    const projectDetails = await getProjectDetails(req.params.id);
+    if (!projectDetails) {
+        const error = new Error('Project Not Found');
+        error.status = 404;
+        return next(error);
+    }
+    const organizations = await getAllOrganizations();
+    // pg returns DATE values as local dates; preserve the calendar day in the date input.
+    const date = projectDetails.date;
+    const dateValue = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    res.render('edit-project', { title: 'Edit Service Project', projectDetails, organizations, dateValue });
+};
+
+const processEditProjectForm = async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        errors.array().forEach(error => req.flash('error', error.msg));
+        return res.redirect(`/edit-project/${req.params.id}`);
+    }
+    const { title, description, location, date, organizationId } = req.body;
+    await updateProject(req.params.id, title, description, location, date, organizationId);
+    req.flash('success', 'Service project updated successfully!');
+    res.redirect(`/project/${req.params.id}`);
+};
+
+export { showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, projectValidation,
+    showEditProjectForm, processEditProjectForm };

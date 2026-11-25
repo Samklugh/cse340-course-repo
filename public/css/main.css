@@ -157,6 +157,28 @@ main .category-tags li { padding: 0; border: 0; background: transparent; }
 .organization-form button:hover { background: var(--navy); }
 .organization-form :focus-visible { outline: 3px solid #e9b94f; outline-offset: 3px; }
 
+/* Shared form controls remain readable and usable with keyboard or touch. */
+main form { display: grid; gap: 1.25rem; max-width: 640px; }
+.form-group label, .form-group legend { font-weight: 650; }
+.form-group > label { display: block; margin-bottom: .4rem; }
+.form-group input:not([type="checkbox"]), .form-group textarea, .form-group select {
+    width: 100%; min-height: 44px; padding: .75rem;
+    border: 1px solid var(--muted); border-radius: .4rem;
+    font: inherit; color: var(--ink); background: var(--paper);
+}
+.form-group textarea { min-height: 140px; resize: vertical; }
+fieldset.form-group { border: 1px solid var(--border); border-radius: .4rem; padding: 1rem; }
+fieldset.form-group > div { display: flex; align-items: center; gap: .75rem; min-height: 44px; }
+fieldset.form-group input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green); }
+main form button {
+    justify-self: start; min-height: 44px; padding: .75rem 1.25rem;
+    border: 0; border-radius: .4rem; background: var(--green); color: #fff;
+    font: inherit; font-weight: 650; cursor: pointer;
+}
+main form button:hover { background: var(--navy); }
+main form :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.alert { width: min(1080px, calc(100% - 3rem)); margin: 1rem auto 0; }
+
 /* Flash message styles */
 .alert {
     padding: 15px;

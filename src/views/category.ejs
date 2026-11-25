@@ -1,6 +1,7 @@
 <%- include('partials/header') %>
 <main>
   <h1><%= categoryDetails.name %></h1>
+  <p><a href="/edit-category/<%= categoryDetails.category_id %>">Edit Category</a></p>
   <p><a href="/categories">Browse all categories</a></p>
   <h2>Service Projects</h2>
   <% if (projects.length === 0) { %>

@@ -1,6 +1,7 @@
 <%- include('partials/header') %>
 <main>
   <h1><%= projectDetails.title %></h1>
+  <p><a href="/edit-project/<%= projectDetails.project_id %>">Edit Service Project</a></p>
   <p><%= projectDetails.description %></p>
   <dl class="project-details">
     <dt>Partner Organization</dt>

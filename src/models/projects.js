@@ -86,4 +86,18 @@ const createProject = async (title, description, location, date, organizationId)
     return result.rows[0].project_id;
 };
 
-export { getAllProjects, getProjectsByOrganizationId, getProjectDetails, getProjectsByCategoryId, createProject };
+const updateProject = async (id, title, description, location, date, organizationId) => {
+    const result = await db.query(`
+        UPDATE public.service_project
+        SET title = $1, description = $2, location = $3, date = $4, organization_id = $5
+        WHERE project_id = $6 RETURNING project_id;
+    `, [title, description, location, date, organizationId, id]);
+    if (!result.rows.length) {
+        const error = new Error('Project Not Found');
+        error.status = 404;
+        throw error;
+    }
+    return result.rows[0].project_id;
+};
+
+export { getAllProjects, getProjectsByOrganizationId, getProjectDetails, getProjectsByCategoryId, createProject, updateProject };
