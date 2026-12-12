@@ -16,7 +16,9 @@
   "main": "server.js",
   "scripts": {
     "dev": "nodemon",
-    "start": "node server.js"
+    "start": "node server.js",
+    "setup:auth": "node --env-file-if-exists=.env scripts/setup-auth.js",
+    "test": "node --test"
   },
   "dependencies": {
     "ejs": "^7.0.2",

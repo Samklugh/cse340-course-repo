@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<main>
+  <h1><%= title %></h1>
+  <% if (errors.length) { %><div role="alert"><% errors.forEach(error => { %><p><%= error %></p><% }); %></div><% } %>
+  <form method="post" action="/<%= mode %>">
+    <% if (mode === 'register') { %>
+      <div class="form-group"><label for="name">Name</label><input id="name" name="name" value="<%= values.name %>" autocomplete="name" maxlength="150" required></div>
+    <% } %>
+    <div class="form-group"><label for="email">Email</label><input id="email" type="email" name="email" value="<%= values.email %>" autocomplete="username" maxlength="255" required></div>
+    <div class="form-group"><label for="password">Password</label><input id="password" type="password" name="password" autocomplete="<%= mode === 'register' ? 'new-password' : 'current-password' %>" minlength="<%= mode === 'register' ? 7 : 1 %>" maxlength="128" required></div>
+    <button type="submit"><%= mode === 'register' ? 'Create Account' : 'Log In' %></button>
+  </form>
+  <p class="back-link"><a href="/<%= mode === 'register' ? 'login' : 'register' %>"><%= mode === 'register' ? 'Already registered? Log in' : 'Create an account' %></a></p>
+</main>
+<%- include('partials/footer') %>

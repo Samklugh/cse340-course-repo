@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<main>
+  <h1><%= title %></h1>
+  <p>Welcome, <%= currentUser.name %>.</p>
+  <p>Signed in as <%= currentUser.email %> (<%= currentUser.role %>).</p>
+  <ul>
+    <li><a href="/projects">Explore service projects</a></li>
+    <% if (currentUser.role === 'admin') { %>
+      <li><a href="/users">View Registered Users</a></li>
+      <li><a href="/new-organization">Add an organization</a></li>
+      <li><a href="/new-project">Add a service project</a></li>
+      <li><a href="/new-category">Add a category</a></li>
+    <% } %>
+  </ul>
+</main>
+<%- include('partials/footer') %>

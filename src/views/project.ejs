@@ -1,7 +1,7 @@
 <%- include('partials/header') %>
 <main>
   <h1><%= projectDetails.title %></h1>
-  <p><a href="/edit-project/<%= projectDetails.project_id %>">Edit Service Project</a></p>
+  <% if (currentUser?.role === 'admin') { %><p><a href="/edit-project/<%= projectDetails.project_id %>">Edit Service Project</a></p><% } %>
   <p><%= projectDetails.description %></p>
   <dl class="project-details">
     <dt>Partner Organization</dt>
@@ -12,7 +12,7 @@
     <dd><%= projectDetails.location %></dd>
   </dl>
   <h2>Categories</h2>
-  <p><a href="/assign-categories/<%= projectDetails.project_id %>">Edit Categories</a></p>
+  <% if (currentUser?.role === 'admin') { %><p><a href="/assign-categories/<%= projectDetails.project_id %>">Edit Categories</a></p><% } %>
   <% if (categories.length === 0) { %>
     <p>No categories have been assigned to this project.</p>
   <% } else { %>

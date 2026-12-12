@@ -212,3 +212,12 @@ main form :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; 
   nav a { text-align: center; padding: .65rem .4rem; }
   main { width: calc(100% - 2rem); margin: 1.5rem auto; }
 }
+
+nav button { border: 0; background: transparent; color: white; font: inherit; font-weight: 650; padding: .65rem 1.1rem; cursor: pointer; border-radius: .4rem; }
+nav button:hover { background: #285766; }
+nav button:focus-visible { outline: 3px solid #e9b94f; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; color: var(--muted); padding-bottom: 1rem; }
+th, td { padding: 1rem; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+th { background: #edf5ee; }
