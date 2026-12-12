@@ -1,3 +1,4 @@
+import { volunteerForProject, removeVolunteerSignup } from './controllers/volunteers.js';
 import express from 'express';
 
 import { showHomePage } from './controllers/index.js';
@@ -46,6 +47,8 @@ router.get('/projects', showProjectsPage);
 router.get('/new-project', requireLogin, requireRole('admin'), showNewProjectForm);
 router.post('/new-project', requireLogin, requireRole('admin'), projectValidation, processNewProjectForm);
 router.get('/project/:id', showProjectDetailsPage);
+router.post('/project/:projectId/volunteer', requireLogin, volunteerForProject);
+router.post('/project/:projectId/volunteer/remove', requireLogin, removeVolunteerSignup);
 router.get('/edit-project/:id', requireLogin, requireRole('admin'), showEditProjectForm);
 router.post('/edit-project/:id', requireLogin, requireRole('admin'), projectValidation, processEditProjectForm);
 router.get('/categories', showCategoriesPage);

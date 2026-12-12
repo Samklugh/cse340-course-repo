@@ -12,5 +12,26 @@
       <li><a href="/new-category">Add a category</a></li>
     <% } %>
   </ul>
+  <section aria-labelledby="volunteer-projects-heading">
+    <h2 id="volunteer-projects-heading">My Volunteer Projects</h2>
+    <% if (volunteerProjects.length === 0) { %>
+      <p>You have not signed up for any projects yet. <a href="/projects">Find a project to volunteer for</a>.</p>
+    <% } else { %>
+      <ul class="volunteer-projects">
+        <% volunteerProjects.forEach(project => { %>
+          <li>
+            <h3><a href="/project/<%= project.project_id %>"><%= project.title %></a></h3>
+            <p><%= project.organization_name %><br>
+              <%= project.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %><br>
+              <%= project.location %></p>
+            <form action="/project/<%= project.project_id %>/volunteer/remove" method="post">
+              <input type="hidden" name="returnTo" value="dashboard">
+              <button type="submit" aria-label="Remove my signup for <%= project.title %>">Remove my volunteer signup</button>
+            </form>
+          </li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </section>
 </main>
 <%- include('partials/footer') %>

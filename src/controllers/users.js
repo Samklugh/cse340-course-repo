@@ -1,3 +1,4 @@
+import { getVolunteerProjects } from '../models/volunteers.js';
 import { body, validationResult } from 'express-validator';
 import { createUser, getAllUsers, getUserByEmail } from '../models/users.js';
 import { hashPassword, verifyPassword } from '../models/passwords.js';
@@ -46,7 +47,9 @@ export const logout = (req, res, next) => req.session.destroy(error => {
     res.clearCookie('connect.sid');
     res.redirect('/login');
 });
-export const showDashboard = (req, res) => res.render('dashboard', { title: 'Your Dashboard' });
+export const showDashboard = async (req, res) => res.render('dashboard', {
+    title: 'Your Dashboard', volunteerProjects: await getVolunteerProjects(req.user.user_id)
+});
 export const showUsersPage = async (req, res) => res.render('users', {
     title: 'Registered Users', users: await getAllUsers()
 });

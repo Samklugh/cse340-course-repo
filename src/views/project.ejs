@@ -11,6 +11,22 @@
     <dt>Location</dt>
     <dd><%= projectDetails.location %></dd>
   </dl>
+  <% if (currentUser) { %>
+    <section class="volunteer-panel" aria-labelledby="volunteer-heading">
+      <h2 id="volunteer-heading">Volunteer</h2>
+      <% if (volunteering) { %>
+        <p>You are volunteering for this project.</p>
+        <form action="/project/<%= projectDetails.project_id %>/volunteer/remove" method="post">
+          <button type="submit">Remove my volunteer signup</button>
+        </form>
+      <% } else { %>
+        <p>Make a difference in your community by joining this project.</p>
+        <form action="/project/<%= projectDetails.project_id %>/volunteer" method="post">
+          <button type="submit">Volunteer for this project</button>
+        </form>
+      <% } %>
+    </section>
+  <% } %>
   <h2>Categories</h2>
   <% if (currentUser?.role === 'admin') { %><p><a href="/assign-categories/<%= projectDetails.project_id %>">Edit Categories</a></p><% } %>
   <% if (categories.length === 0) { %>

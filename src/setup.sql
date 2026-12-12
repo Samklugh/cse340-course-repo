@@ -127,3 +127,30 @@ LEFT JOIN project_category ON project_category.project_id = project.project_id
 LEFT JOIN category ON category.category_id = project_category.category_id
 GROUP BY project.project_id, project.title
 ORDER BY project.project_id;
+
+-- Authentication tables required by volunteer memberships.
+-- Additive migration: safe for an existing Week 3 database.
+CREATE TABLE IF NOT EXISTS app_user (
+    user_id SERIAL PRIMARY KEY,
+    name VARCHAR(150) NOT NULL CHECK (LENGTH(TRIM(name)) > 0),
+    email VARCHAR(255) NOT NULL UNIQUE CHECK (email = LOWER(email)),
+    password_hash TEXT NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin'))
+);
+
+CREATE TABLE IF NOT EXISTS app_session (
+    sid TEXT PRIMARY KEY,
+    data JSONB NOT NULL,
+    expires_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS app_session_expiry ON app_session (expires_at);
+DELETE FROM app_session WHERE expires_at < NOW();
+
+-- Many-to-many volunteer signups; each user can join each project once.
+CREATE TABLE IF NOT EXISTS project_volunteer (
+    user_id INTEGER NOT NULL REFERENCES app_user(user_id) ON DELETE CASCADE,
+    project_id INTEGER NOT NULL REFERENCES service_project(project_id) ON DELETE CASCADE,
+    signed_up_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (user_id, project_id)
+);
+CREATE INDEX IF NOT EXISTS project_volunteer_project_id ON project_volunteer (project_id);

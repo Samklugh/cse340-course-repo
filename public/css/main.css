@@ -221,3 +221,7 @@ table { width: 100%; border-collapse: collapse; text-align: left; }
 caption { text-align: left; color: var(--muted); padding-bottom: 1rem; }
 th, td { padding: 1rem; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
 th { background: #edf5ee; }
+
+.volunteer-panel { margin: 2rem 0; padding: 1.5rem; background: #edf5ee; border: 1px solid var(--border); border-radius: .65rem; }
+.volunteer-panel h2 { margin-top: 0; }
+.volunteer-projects form { margin-top: 1rem; }

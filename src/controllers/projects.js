@@ -1,3 +1,4 @@
+import { isVolunteering } from '../models/volunteers.js';
 // Import any needed model functions
 import { getAllProjects, getProjectDetails, createProject, updateProject } from '../models/projects.js';
 import { getAllOrganizations, getOrganizationDetails } from '../models/organizations.js';
@@ -47,7 +48,8 @@ const showProjectDetailsPage = async (req, res, next) => {
         return next(error);
     }
     const categories = await getCategoriesByProjectId(projectId);
-    res.render('project', { title: projectDetails.title, projectDetails, categories });
+    const volunteering = req.user ? await isVolunteering(req.user.user_id, projectId) : false;
+    res.render('project', { title: projectDetails.title, projectDetails, categories, volunteering });
 };
 
 const showNewProjectForm = async (req, res) => {

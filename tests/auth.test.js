@@ -4,7 +4,7 @@ import ejs from 'ejs';
 import { hashPassword, verifyPassword } from '../src/models/passwords.js';
 import { requireLogin, requireRole } from '../src/middleware/auth.js';
 const render = (view, currentUser, extra = {}) => ejs.renderFile(`src/views/${view}.ejs`, {
-    title: 'Test', currentUser, flash: () => ({}), NODE_ENV: 'development', ...extra
+    title: 'Test', volunteerProjects: [], currentUser, flash: () => ({}), NODE_ENV: 'development', ...extra
 });
 test('password hashes are salted and validate only the correct password', async () => {
     const hash = await hashPassword('cse340!');
